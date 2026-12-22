@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>新習志野駅の時刻表</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid gray; padding: 6px 12px; }
+    th { background-color: #eeeeee; }
+    .up { color: #b92b3e; }
+    .down { color: #236b94; }
+  </style>
+</head>
+<body>
+  <h1>新習志野駅の時刻表</h1>
+
+  <form action="/timetable" method="get">
+    ダイヤ：
+    <select name="day">
+      <option value="weekday" <% if (day === "weekday") { %>selected<% } %>>平日</option>
+      <option value="holiday" <% if (day === "holiday") { %>selected<% } %>>土曜休日</option>
+    </select>
+
+    上下線：
+    <select name="direction">
+      <option value="" <% if (direction === "") { %>selected<% } %>>すべて</option>
+      <option value="up" <% if (direction === "up") { %>selected<% } %>>上り</option>
+      <option value="down" <% if (direction === "down") { %>selected<% } %>>下り</option>
+    </select>
+
+    時間帯：
+    <select name="hour">
+      <option value="" <% if (hour === "") { %>selected<% } %>>すべて</option>
+      <% for (let i = 0; i < 24; i++) { %>
+        <option value="<%= i %>" <% if (hour !== "" && Number(hour) === i) { %>selected<% } %>><%= i %>時台</option>
+      <% } %>
+    </select>
+
+    <input type="submit" value="表示">
+  </form>
+
+  <h2>列車検索</h2>
+
+  <form action="/timetable/search" method="get">
+    希望乗車時刻（HH:MM）：
+    <input type="text" name="time" value="<%= time %>" required>
+
+    <input type="hidden" name="day" value="<%= day %>">
+    <input type="hidden" name="direction" value="<%= direction %>">
+    <input type="hidden" name="hour" value="<%= hour %>">
+
+    <input type="submit" value="検索">
+  </form>
+
+  <% if (searched) { %>
+    <h2>直近3本の検索結果</h2>
+    <p><a href="/timetable?day=<%= day %>&amp;direction=<%= direction %>&amp;hour=<%= hour %>">時刻表一覧に戻る</a></p>
+  <% } else { %>
+    <h2>時刻表一覧</h2>
+  <% } %>
+
+  <% if (day === "weekday") { %>
+    <p>平日ダイヤ</p>
+  <% } else { %>
+    <p>土曜休日ダイヤ</p>
+  <% } %>
+
+  <% for (let line of ["up", "down"]) { %>
+    <% if (direction === "" || direction === line) { %>
+
+      <% if (line === "up") { %>
+        <h3 class="up">上り（東京・府中本町方面）</h3>
+      <% } else { %>
+        <h3 class="down">下り（海浜幕張・蘇我方面）</h3>
+      <% } %>
+
+      <table>
+        <tr>
+          <th>発車時刻</th>
+          <th>行先</th>
+          <th>列車種別</th>
+        </tr>
+
+        <% let count = 0; %>
+
+        <% for (let row of data) { %>
+          <% if (row.train.direction === line) { %>
+            <tr>
+              <td><a href="/timetable/<%= row.number %>"><%= row.train.time %></a></td>
+              <td><%= row.train.destination %></td>
+              <td><%= row.train.type %></td>
+            </tr>
+            <% count++; %>
+          <% } %>
+        <% } %>
+
+        <% if (count === 0) { %>
+          <tr><td colspan="3">該当する列車はありません．</td></tr>
+        <% } %>
+
+      </table>
+
+    <% } %>
+  <% } %>
+
+  <p><a href="/timetable/create">列車の新規登録</a></p>
+
+</body>
+</html>

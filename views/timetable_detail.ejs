@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>列車の詳細</title>
+</head>
+<body>
+  <h1>列車の詳細</h1>
+
+  <table border="1">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>管理番号</td><td><%= data.id %></td></tr>
+    <tr><td>発車時刻</td><td><%= data.time %></td></tr>
+    <tr><td>行先</td><td><%= data.destination %></td></tr>
+    <tr><td>列車種別</td><td><%= data.type %></td></tr>
+
+    <tr>
+      <td>上下線</td>
+      <td>
+        <% if (data.direction === "up") { %>
+          上り
+        <% } else { %>
+          下り
+        <% } %>
+      </td>
+    </tr>
+
+    <tr>
+      <td>ダイヤ</td>
+      <td>
+        <% if (data.day === "weekday") { %>
+          平日
+        <% } else { %>
+          土曜休日
+        <% } %>
+      </td>
+    </tr>
+  </table>
+
+  <!-- 停車駅の表示（今回追加） -->
+
+  <h2>停車駅</h2>
+
+  <% if (stops.length === 0) { %>
+
+    <p>停車駅の情報は登録されていません．</p>
+
+  <% } else { %>
+
+    <ol>
+      <% for (let station of stops) { %>
+        <li><%= station %></li>
+      <% } %>
+    </ol>
+
+  <% } %>
+
+  <p><a href="/timetable/edit/<%= number %>">編集</a></p>
+  <p><a href="/timetable/delete/<%= number %>">削除</a></p>
+  <p><a href="/timetable?day=<%= data.day %>">一覧に戻る</a></p>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>列車の新規登録</title>
+</head>
+<body>
+  <h1>列車の新規登録</h1>
+
+  <form action="/timetable" method="post">
+
+    <p>
+      発車時刻（HH:MM）：
+      <input type="text" name="time" required>
+    </p>
+
+    <p>
+      行先（終着駅）：
+      <input type="text" name="destination" required>
+    </p>
+
+    <p>
+      列車種別：
+      <input type="text" name="type" required>
+    </p>
+
+    <p>
+      上下線：
+      <select name="direction">
+        <option value="up">上り</option>
+        <option value="down">下り</option>
+      </select>
+    </p>
+
+    <p>
+      ダイヤ：
+      <select name="day">
+        <option value="weekday">平日</option>
+        <option value="holiday">土曜休日</option>
+      </select>
+    </p>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <p><a href="/timetable">一覧に戻る</a></p>
+
+</body>
+</html>

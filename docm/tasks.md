@@ -105,7 +105,7 @@
   - [ ] インストール方法 :writing_hand:
   - [ ] 起動方法 :writing_hand:
   - [ ] 起動できない場合 :writing_hand:
-  - [ ] 終了方法 :writing_hand:
+  - [ ] 終了方法 :writing_hand:　
   - [ ] 分かっている不具合 :writing_hand:
 
 - [ ] 利用者向けドキュメントの作業

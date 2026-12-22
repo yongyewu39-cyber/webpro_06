@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -160,5 +161,407 @@ app.get("/janken", (req, res) => {
   res.render( 'janken', display );
 });
 
+//新習志野時刻表システム
+
+const timetable = [
+{id: 1, time:"04:57" , destination: "東京", type: "各駅停車", direction: "up",day: "weekday"},
+{id: 2, time:"05:05" , destination: "蘇我", type: "各駅停車", direction: "down",day: "weekday"}, 
+{id: 2, time:"05:05" , destination: "蘇我", type: "各駅停車", direction: "down",day: "weekday"}
+]
+
+let nextTimetableId = 1;
+
+// 停車駅データ
+
+const routes = [
+  {
+    destination: "東京",
+    type: "各駅停車",
+    direction: "up",
+    stops: [
+      "南船橋",
+      "二俣新町",
+      "市川塩浜",
+      "新浦安",
+      "舞浜",
+      "葛西臨海公園",
+      "新木場",
+      "潮見",
+      "越中島",
+      "八丁堀",
+      "東京"
+    ]
+  },
+
+   {
+    destination: "東京",
+    type: "快速",
+    direction: "up",
+    stops: [
+      "南船橋",
+      "新浦安",
+      "舞浜",
+      "新木場",
+      "八丁堀",
+      "東京"
+    ]
+  },
+
+  {
+    destination: "蘇我",
+    type: "各駅停車",
+    direction: "down",
+    stops: [
+    "幕張豊砂",
+    "海浜幕張",
+    "検見川浜",
+    "稲毛海岸",
+    "千葉みなと",
+    "蘇我"
+    ]
+  },
+  {
+   destination: "蘇我",
+    type: "快速",
+    direction: "down",
+    stops: [
+    "海浜幕張",
+    "検見川浜",
+    "稲毛海岸",
+    "千葉みなと",
+    "蘇我"
+    ]
+  },
+
+
+  {
+    destination:"海浜幕張",
+    type:"各駅停車",
+    direction:"down",
+    stops:[
+    "幕張豊砂",
+    "海浜幕張"
+    ]
+  },
+
+  {
+    destination:"府中本町",
+    type:"各駅停車",
+    direction:"up",
+    stops: [
+    "南船橋",
+    "西船橋",
+    "船橋法典",
+    "市川大野",
+    "東松戸",
+    "新八柱",
+    "新松戸",
+    "南流山",
+    "三郷",
+    "新三郷",
+    "吉川美南",
+    "吉川",
+    "越谷レイクタウン",
+    "南越谷",
+    "東川口",
+    "東浦和",
+    "南浦和",
+    "武蔵浦和",
+    "西浦和",
+    "北朝霞",
+    "新座",
+    "東所沢",
+    "新秋津",
+    "新小平",
+    "西国分寺",
+    "北府中",
+    "府中本町"
+    ]
+  },
+
+   {
+    destination:"西船橋",
+    type:"各駅停車",
+    direction:"up",
+    stops: [
+    "南船橋",
+    "西船橋",
+    
+    ]
+  },
+
+   {
+    destination:"東所沢",
+    type:"各駅停車",
+    direction:"up",
+    stops: [
+    "南船橋",
+    "西船橋",
+    "船橋法典",
+    "市川大野",
+    "東松戸",
+    "新八柱",
+    "新松戸",
+    "南流山",
+    "三郷",
+    "新三郷",
+    "吉川美南",
+    "吉川",
+    "越谷レイクタウン",
+    "南越谷",
+    "東川口",
+    "東浦和",
+    "南浦和",
+    "武蔵浦和",
+    "西浦和",
+    "北朝霞",
+    "新座",
+    "東所沢",
+    ]
+  },
+
+   {
+    destination:"大宮",
+    type:"各駅停車",
+    direction:"up",
+    stops: [
+        "南船橋",
+    "西船橋",
+    "船橋法典",
+    "市川大野",
+    "東松戸",
+    "新八柱",
+    "新松戸",
+    "南流山",
+    "三郷",
+    "新三郷",
+    "吉川美南",
+    "吉川",
+    "越谷レイクタウン",
+    "南越谷",
+    "東川口",
+    "東浦和",
+    "南浦和",
+    "武蔵浦和",
+    "大宮",
+    ]
+  }
+];
+
+for (let train of timetable) {
+  if (train.id >= nextTimetableId) {
+    nextTimetableId = train.id + 1;
+  }
+}
+
+
+function timetableRows() {
+  return timetable.map((train, number) => {
+    return {train: train, number: number};
+  }).sort((a, b) => {
+    return a.train.time.localeCompare(b.train.time);
+  });
+}
+
+app.get("/timetable", (req, res) => {
+
+  const direction = req.query.direction || "";
+  const hour = req.query.hour || "";
+  const day = req.query.day || "weekday";
+
+  let data = timetableRows();
+
+  data = data.filter(row =>
+    row.train.day === day
+  );
+
+  if (direction !== "") {
+    data = data.filter(row =>
+      row.train.direction === direction
+    );
+  }
+
+  if (hour !== "") {
+    data = data.filter(row =>
+      Number(row.train.time.split(":")[0]) === Number(hour)
+    );
+  }
+
+  res.render("timetable", {
+    data: data,
+    direction: direction,
+    hour: hour,
+    day: day,
+    time: "",
+    searched: false
+  });
+
+});
+
+
+app.get("/timetable/search", (req, res) => {
+
+  const time = req.query.time || "";
+  const direction = req.query.direction || "";
+  const hour = req.query.hour || "";
+  const day = req.query.day || "weekday";
+
+  let data = timetableRows();
+
+  data = data.filter(row =>
+    row.train.day === day
+  );
+
+  data = data.filter(row =>
+    row.train.time >= time
+  );
+
+  if (direction !== "") {
+    data = data.filter(row =>
+      row.train.direction === direction
+    );
+  }
+
+  data = data.slice(0, 3);
+
+  res.render("timetable", {
+    data: data,
+    direction: direction,
+    hour: hour,
+    day: day,
+    time: time,
+    searched: true
+  });
+
+});
+
+
+app.get("/timetable/create", (req, res) => {
+
+  res.redirect("/public/timetable_new.html");
+
+});
+
+
+// Read（詳細表示）
+
+app.get("/timetable/:number", (req, res) => {
+
+  const number = Number(req.params.number);
+  const detail = timetable[number];
+
+  if (!detail) {
+    return res.status(404).send("列車情報がありません");
+  }
+
+  let stops = [];
+
+for (let route of routes) {
+  if (route.destination === detail.destination &&
+      route.type === detail.type &&
+      route.direction === detail.direction) {
+
+    stops = route.stops;
+    break;
+
+  }
+}
+
+res.render("timetable_detail", {
+  number: number,
+  data: detail,
+  stops: stops
+});
+
+});
+
+
+
+app.get("/timetable/delete/:number", (req, res) => {
+
+  const number = Number(req.params.number);
+
+  if (!timetable[number]) {
+    return res.status(404).send("列車情報がありません");
+  }
+
+  timetable.splice(number, 1);
+
+  res.redirect("/timetable");
+
+});
+
+
+app.post("/timetable", (req, res) => {
+
+  const time = req.body.time;
+  const destination = req.body.destination;
+  const type = req.body.type;
+  const direction = req.body.direction;
+  const day = req.body.day;
+
+  if (day !== "weekday" && day !== "holiday") {
+    return res.status(400).send("ダイヤの種類が正しくありません");
+  }
+
+  const id = nextTimetableId++;
+
+  timetable.push({
+    id: id,
+    time: time,
+    destination: destination,
+    type: type,
+    direction: direction,
+    day: day
+  });
+
+  console.log(timetable);
+
+  res.redirect("/timetable?day=" + day);
+
+});
+
+
+app.get("/timetable/edit/:number", (req, res) => {
+
+  const number = Number(req.params.number);
+  const detail = timetable[number];
+
+  if (!detail) {
+    return res.status(404).send("列車情報がありません");
+  }
+
+  res.render("timetable_edit", {
+    number: number,
+    data: detail
+  });
+
+});
+
+app.post("/timetable/update/:number", (req, res) => {
+
+  const number = Number(req.params.number);
+  const day = req.body.day;
+
+  if (!timetable[number]) {
+    return res.status(404).send("列車情報がありません");
+  }
+
+  if (day !== "weekday" && day !== "holiday") {
+    return res.status(400).send("ダイヤの種類が正しくありません");
+  }
+
+  timetable[number].time = req.body.time;
+  timetable[number].destination = req.body.destination;
+  timetable[number].type = req.body.type;
+  timetable[number].direction = req.body.direction;
+  timetable[number].day = day;
+
+  console.log(timetable);
+
+  res.redirect("/timetable?day=" + day);
+
+});
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
+
 
