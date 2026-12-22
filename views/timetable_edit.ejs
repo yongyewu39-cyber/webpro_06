@@ -1,10 +1,29 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <title>列車情報の編集</title>
+
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid gray;
+      padding: 6px 12px;
+    }
+
+    th {
+      background-color: #eeeeee;
+    }
+  </style>
+
 </head>
+
 <body>
+
   <h1>列車情報の編集</h1>
 
   <form action="/timetable/update/<%= number %>" method="post">
@@ -12,6 +31,11 @@
     <p>
       発車時刻（HH:MM）：
       <input type="text" name="time" value="<%= data.time %>" required>
+    </p>
+
+    <p>
+      行先：
+      <input type="text" name="destination" value="<%= data.destination %>" required>
     </p>
 
     <p>
@@ -36,9 +60,103 @@
     </p>
 
     <input type="submit" value="更新">
+
   </form>
 
-  <p><a href="/timetable?day=<%= data.day %>">一覧に戻る</a></p>
+
+  <h2>停車駅編集</h2>
+
+  <table>
+
+    <tr>
+      <th>順番</th>
+      <th>駅名・編集</th>
+    </tr>
+
+    <% for (let i = 0; i < stops.length; i++) { %>
+
+      <tr>
+
+        <td><%= i + 1 %></td>
+
+        <td>
+
+          <form action="/timetable/stops/update/<%= number %>" method="post">
+
+            <input type="hidden" name="index" value="<%= i %>">
+
+            <input type="text" name="station" value="<%= stops[i] %>">
+
+            <button type="submit" name="action" value="rename">
+              変更
+            </button>
+
+            <button type="submit" name="action" value="delete">
+              削除
+            </button>
+
+            <% if (i > 0) { %>
+
+              <button type="submit" name="action" value="up">
+                ↑
+              </button>
+
+            <% } %>
+
+            <% if (i < stops.length - 1) { %>
+
+              <button type="submit" name="action" value="down">
+                ↓
+              </button>
+
+            <% } %>
+
+          </form>
+
+        </td>
+
+      </tr>
+
+    <% } %>
+
+    <% if (stops.length === 0) { %>
+
+      <tr>
+        <td colspan="2">停車駅の情報が登録されていません．</td>
+      </tr>
+
+    <% } %>
+
+  </table>
+
+
+  <h2>停車駅の追加</h2>
+
+  <form action="/timetable/stops/update/<%= number %>" method="post">
+
+    <p>
+
+      駅名：
+
+      <input type="text" name="station" required>
+
+      <button type="submit" name="action" value="add">
+        追加
+      </button>
+
+    </p>
+
+  </form>
+
+
+  <p>
+    <a href="/timetable/<%= number %>">詳細画面に戻る</a>
+  </p>
+
+  <p>
+    <a href="/timetable?day=<%= data.day %>">一覧に戻る</a>
+  </p>
 
 </body>
+
 </html>

@@ -9,6 +9,13 @@
     th { background-color: #eeeeee; }
     .up { color: #b92b3e; }
     .down { color: #236b94; }
+    .timetable-container {
+    display: flex;
+    gap: 30px;
+}
+.timetable-column {
+    width: 50%;
+}
   </style>
 </head>
 <body>
@@ -65,43 +72,51 @@
     <p>土曜休日ダイヤ</p>
   <% } %>
 
+ <div class="timetable-container">
+
   <% for (let line of ["up", "down"]) { %>
     <% if (direction === "" || direction === line) { %>
 
-      <% if (line === "up") { %>
-        <h3 class="up">上り（東京・府中本町方面）</h3>
-      <% } else { %>
-        <h3 class="down">下り（海浜幕張・蘇我方面）</h3>
-      <% } %>
+      <div class="timetable-column">
 
-      <table>
-        <tr>
-          <th>発車時刻</th>
-          <th>行先</th>
-          <th>列車種別</th>
-        </tr>
+        <% if (line === "up") { %>
+          <h3 class="up">上り（東京・府中本町方面）</h3>
+        <% } else { %>
+          <h3 class="down">下り（海浜幕張・蘇我方面）</h3>
+        <% } %>
 
-        <% let count = 0; %>
+        <table>
+          <tr>
+            <th>発車時刻</th>
+            <th>行先</th>
+            <th>列車種別</th>
+          </tr>
 
-        <% for (let row of data) { %>
-          <% if (row.train.direction === line) { %>
-            <tr>
-              <td><a href="/timetable/<%= row.number %>"><%= row.train.time %></a></td>
-              <td><%= row.train.destination %></td>
-              <td><%= row.train.type %></td>
-            </tr>
-            <% count++; %>
+          <% let count = 0; %>
+
+          <% for (let row of data) { %>
+            <% if (row.train.direction === line) { %>
+              <tr>
+                <td><a href="/timetable/<%= row.number %>"><%= row.train.time %></a></td>
+                <td><%= row.train.destination %></td>
+                <td><%= row.train.type %></td>
+              </tr>
+              <% count++; %>
+            <% } %>
           <% } %>
-        <% } %>
 
-        <% if (count === 0) { %>
-          <tr><td colspan="3">該当する列車はありません．</td></tr>
-        <% } %>
+          <% if (count === 0) { %>
+            <tr><td colspan="3">該当する列車はありません．</td></tr>
+          <% } %>
 
-      </table>
+        </table>
+
+      </div>
 
     <% } %>
   <% } %>
+
+</div>
 
   <p><a href="/timetable/create">列車の新規登録</a></p>
 

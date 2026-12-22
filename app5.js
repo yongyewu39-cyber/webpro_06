@@ -164,14 +164,674 @@ app.get("/janken", (req, res) => {
 //新習志野時刻表システム
 
 const timetable = [
-{id: 1, time:"04:57" , destination: "東京", type: "各駅停車", direction: "up",day: "weekday"},
-{id: 2, time:"05:05" , destination: "蘇我", type: "各駅停車", direction: "down",day: "weekday"}, 
-{id: 2, time:"05:05" , destination: "蘇我", type: "各駅停車", direction: "down",day: "weekday"}
+ {id: 1, time: "04:57", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 2, time: "05:07", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 3, time: "05:11", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 4, time: "05:25", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 5, time: "05:27", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 6, time: "05:36", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 7, time: "05:41", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 8, time: "05:44", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 9, time: "05:49", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 10, time: "05:56", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 11, time: "05:58", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 12, time: "06:07", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 13, time: "06:13", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 14, time: "06:21", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 15, time: "06:25", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 16, time: "06:28", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 17, time: "06:32", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 18, time: "06:39", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 19, time: "06:41", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 20, time: "06:47", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 21, time: "06:49", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 22, time: "06:53", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 23, time: "06:55", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 24, time: "07:04", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 25, time: "07:12", destination: "大宮", type: "各駅停車(しもうさ号)", direction: "up", day: "weekday"},
+  {id: 26, time: "07:14", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 27, time: "07:19", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 28, time: "07:22", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 29, time: "07:31", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 30, time: "07:33", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 31, time: "07:36", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 32, time: "07:43", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 33, time: "07:46", destination: "東所沢", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 34, time: "07:49", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 35, time: "07:58", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 36, time: "08:01", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 37, time: "08:04", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 38, time: "08:07", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 39, time: "08:14", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 40, time: "08:17", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 41, time: "08:20", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 42, time: "08:27", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 43, time: "08:33", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 44, time: "08:35", destination: "東所沢", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 45, time: "08:43", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 46, time: "08:46", destination: "東所沢", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 47, time: "08:50", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 48, time: "09:00", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 49, time: "09:03", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 50, time: "09:06", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 51, time: "09:08", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 52, time: "09:17", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 53, time: "09:22", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 54, time: "09:26", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 55, time: "09:30", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 56, time: "09:33", destination: "東所沢", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 57, time: "09:41", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 58, time: "09:55", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 59, time: "09:58", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 60, time: "10:09", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 61, time: "10:23", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 62, time: "10:41", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 63, time: "10:52", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 64, time: "11:10", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 65, time: "11:23", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 66, time: "11:43", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 67, time: "11:52", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 68, time: "12:10", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 69, time: "12:23", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 70, time: "12:41", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 71, time: "12:52", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 72, time: "13:10", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 73, time: "13:23", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 74, time: "13:43", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 75, time: "13:52", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 76, time: "14:10", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 77, time: "14:23", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 78, time: "14:43", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 79, time: "14:52", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 80, time: "15:10", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 81, time: "15:23", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 82, time: "15:37", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 83, time: "15:45", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 84, time: "15:52", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 85, time: "15:54", destination: "大宮", type: "各駅停車(しもうさ号)", direction: "up", day: "weekday"},
+
+  {id: 86, time: "16:10", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 87, time: "16:14", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 88, time: "16:17", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 89, time: "16:23", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 90, time: "16:30", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 91, time: "16:36", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 92, time: "16:41", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 93, time: "16:50", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 94, time: "16:53", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 95, time: "16:57", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 96, time: "17:00", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 97, time: "17:04", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 98, time: "17:08", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 99, time: "17:14", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 100, time: "17:18", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 101, time: "17:22", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 102, time: "17:26", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 103, time: "17:33", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 104, time: "17:35", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 105, time: "17:38", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 106, time: "17:42", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 107, time: "17:45", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 108, time: "17:55", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 109, time: "17:58", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 110, time: "18:02", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 111, time: "18:06", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 112, time: "18:13", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 113, time: "18:19", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 114, time: "18:24", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 115, time: "18:29", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 116, time: "18:35", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 117, time: "18:37", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 118, time: "18:40", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 119, time: "18:50", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 120, time: "18:58", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 121, time: "19:02", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 122, time: "19:08", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 123, time: "19:12", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 124, time: "19:22", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 125, time: "19:30", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 126, time: "19:33", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 127, time: "19:42", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 128, time: "19:51", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 129, time: "19:55", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 130, time: "20:02", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 131, time: "20:17", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 132, time: "20:21", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 133, time: "20:26", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 134, time: "20:30", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 135, time: "20:33", destination: "東所沢", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 136, time: "20:38", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 137, time: "20:47", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 138, time: "20:49", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 139, time: "20:54", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"}, // ◆ 運転日注意
+  {id: 140, time: "20:57", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 141, time: "21:06", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 142, time: "21:11", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 143, time: "21:14", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 144, time: "21:21", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 145, time: "21:25", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 146, time: "21:34", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 147, time: "21:38", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 148, time: "21:42", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 149, time: "21:56", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 150, time: "22:03", destination: "府中本町", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 151, time: "22:06", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 152, time: "22:13", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 153, time: "22:25", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 154, time: "22:36", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 155, time: "22:52", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 156, time: "23:00", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 157, time: "23:08", destination: "西船橋", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 158, time: "23:16", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 159, time: "23:26", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+  {id: 160, time: "23:45", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  {id: 161, time: "00:06", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
+
+  // 平日・下り（146件）
+  {id: 162, time: "05:05", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 163, time: "05:16", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 164, time: "05:28", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 165, time: "05:34", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 166, time: "05:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 167, time: "05:55", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 168, time: "06:05", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 169, time: "06:09", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 170, time: "06:23", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 171, time: "06:34", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 172, time: "06:37", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 173, time: "06:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 174, time: "06:55", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 175, time: "06:59", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 176, time: "07:07", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 177, time: "07:15", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 178, time: "07:22", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 179, time: "07:28", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 180, time: "07:31", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 181, time: "07:42", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 182, time: "07:46", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 183, time: "07:49", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 184, time: "07:57", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 185, time: "08:02", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 186, time: "08:09", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 187, time: "08:11", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 188, time: "08:16", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 189, time: "08:19", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 190, time: "08:24", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 191, time: "08:27", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 192, time: "08:30", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 193, time: "08:39", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 194, time: "08:41", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 195, time: "08:45", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 196, time: "08:47", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 197, time: "08:50", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 198, time: "08:58", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 199, time: "09:01", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 200, time: "09:04", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 201, time: "09:08", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 202, time: "09:14", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 203, time: "09:16", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 204, time: "09:26", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 205, time: "09:34", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 206, time: "09:37", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 207, time: "09:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 208, time: "09:53", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 209, time: "10:02", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 210, time: "10:11", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 211, time: "10:27", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 212, time: "10:40", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 213, time: "10:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 214, time: "10:55", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 215, time: "11:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 216, time: "11:27", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 217, time: "11:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 218, time: "11:55", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 219, time: "12:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 220, time: "12:25", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 221, time: "12:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 222, time: "12:55", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 223, time: "13:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 224, time: "13:25", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 225, time: "13:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 226, time: "13:55", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 227, time: "14:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 228, time: "14:26", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 229, time: "14:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 230, time: "14:55", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 231, time: "15:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 232, time: "15:26", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 233, time: "15:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 234, time: "15:53", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 235, time: "15:56", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 236, time: "16:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 237, time: "16:18", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 238, time: "16:25", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 239, time: "16:42", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 240, time: "16:47", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 241, time: "16:53", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 242, time: "17:02", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 243, time: "17:07", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 244, time: "17:14", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 245, time: "17:17", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 246, time: "17:30", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 247, time: "17:32", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 248, time: "17:35", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 249, time: "17:41", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 250, time: "17:46", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 251, time: "17:53", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 252, time: "17:56", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 253, time: "18:00", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 254, time: "18:08", destination: "誉田", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 255, time: "18:13", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 256, time: "18:16", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 257, time: "18:25", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 258, time: "18:27", destination: "君津", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 259, time: "18:32", destination: "上総一ノ宮", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 260, time: "18:36", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 261, time: "18:46", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 262, time: "18:48", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 263, time: "18:51", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 264, time: "18:59", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 265, time: "19:05", destination: "上総一ノ宮・成東", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 266, time: "19:10", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 267, time: "19:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 268, time: "19:19", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 269, time: "19:31", destination: "君津", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 270, time: "19:35", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 271, time: "19:39", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 272, time: "19:44", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 273, time: "19:49", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 274, time: "19:55", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 275, time: "19:58", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 276, time: "20:02", destination: "上総一ノ宮", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 277, time: "20:07", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 278, time: "20:12", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 279, time: "20:16", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 280, time: "20:27", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 281, time: "20:30", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 282, time: "20:38", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 283, time: "20:46", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 284, time: "20:49", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 285, time: "20:58", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 286, time: "21:01", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 287, time: "21:15", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 288, time: "21:17", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 289, time: "21:29", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 290, time: "21:33", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 291, time: "21:37", destination: "君津", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 292, time: "21:54", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 293, time: "22:00", destination: "上総一ノ宮", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 294, time: "22:11", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 295, time: "22:17", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 296, time: "22:28", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 297, time: "22:35", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 298, time: "22:45", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 299, time: "22:52", destination: "君津", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 300, time: "23:04", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 301, time: "23:14", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 302, time: "23:27", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 303, time: "23:36", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 304, time: "23:49", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+
+  {id: 305, time: "00:03", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 306, time: "00:21", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+  {id: 307, time: "00:39", destination: "蘇我", type: "各駅停車", direction: "down", day: "weekday"},
+
+  // 土曜休日・上り（140件）
+  {id: 308, time: "04:50", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 309, time: "04:57", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+
+  {id: 310, time: "05:07", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 311, time: "05:11", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 312, time: "05:24", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 313, time: "05:26", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 314, time: "05:36", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 315, time: "05:37", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 316, time: "05:43", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 317, time: "05:46", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 318, time: "05:54", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 319, time: "05:58", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 320, time: "06:06", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 321, time: "06:11", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 322, time: "06:14", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 323, time: "06:19", destination: "大宮", type: "各駅停車(しもうさ号)", direction: "up", day: "holiday"},
+  {id: 324, time: "06:24", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 325, time: "06:35", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 326, time: "06:44", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 327, time: "06:51", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 328, time: "07:00", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 329, time: "07:03", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 330, time: "07:08", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 331, time: "07:13", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 332, time: "07:29", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 333, time: "07:34", destination: "西船橋", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 334, time: "07:36", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 335, time: "07:42", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 336, time: "07:45", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 337, time: "07:51", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 338, time: "07:55", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 339, time: "08:01", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 340, time: "08:05", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 341, time: "08:13", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 342, time: "08:22", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 343, time: "08:27", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 344, time: "08:30", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 345, time: "08:37", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 346, time: "08:44", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 347, time: "08:51", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 348, time: "08:57", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 349, time: "09:00", destination: "東所沢", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 350, time: "09:06", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 351, time: "09:14", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 352, time: "09:17", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 353, time: "09:31", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 354, time: "09:34", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 355, time: "09:43", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 356, time: "09:46", destination: "西船橋", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 357, time: "09:50", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 358, time: "09:57", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 359, time: "10:05", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 360, time: "10:08", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 361, time: "10:24", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 362, time: "10:40", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 363, time: "10:54", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 364, time: "11:09", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 365, time: "11:25", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 366, time: "11:39", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 367, time: "11:54", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 368, time: "12:09", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 369, time: "12:25", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 370, time: "12:39", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 371, time: "12:54", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 372, time: "13:09", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 373, time: "13:25", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 374, time: "13:40", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 375, time: "13:54", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 376, time: "14:09", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 377, time: "14:25", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 378, time: "14:39", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 379, time: "14:54", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 380, time: "15:09", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 381, time: "15:25", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 382, time: "15:40", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 383, time: "15:54", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 384, time: "16:01", destination: "大宮", type: "各駅停車(しもうさ号)", direction: "up", day: "holiday"},
+  {id: 385, time: "16:11", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 386, time: "16:20", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 387, time: "16:23", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 388, time: "16:36", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 389, time: "16:53", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 390, time: "16:57", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 391, time: "17:07", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 392, time: "17:09", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 393, time: "17:19", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 394, time: "17:24", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 395, time: "17:27", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 396, time: "17:32", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 397, time: "17:37", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 398, time: "17:44", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 399, time: "17:47", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 400, time: "17:51", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 401, time: "17:56", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 402, time: "18:05", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 403, time: "18:10", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 404, time: "18:14", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 405, time: "18:22", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 406, time: "18:29", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 407, time: "18:34", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 408, time: "18:41", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 409, time: "18:44", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 410, time: "18:50", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 411, time: "18:56", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 412, time: "19:03", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 413, time: "19:12", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 414, time: "19:17", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 415, time: "19:23", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 416, time: "19:28", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 417, time: "19:30", destination: "西船橋", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 418, time: "19:41", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 419, time: "19:46", destination: "西船橋", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 420, time: "19:50", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 421, time: "19:55", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 422, time: "20:04", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 423, time: "20:16", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 424, time: "20:25", destination: "西船橋", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 425, time: "20:28", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 426, time: "20:33", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 427, time: "20:37", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 428, time: "20:40", destination: "府中本町", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 429, time: "20:49", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 430, time: "20:54", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 431, time: "21:03", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 432, time: "21:12", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 433, time: "21:22", destination: "西船橋", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 434, time: "21:25", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 435, time: "21:37", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 436, time: "21:43", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 437, time: "21:50", destination: "西船橋", type: "各駅停車", direction: "up", day: "holiday"}, // ◆ 運転日注意
+  {id: 438, time: "21:55", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 439, time: "22:02", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 440, time: "22:14", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 441, time: "22:26", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 442, time: "22:41", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 443, time: "22:52", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 444, time: "23:09", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 445, time: "23:26", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+  {id: 446, time: "23:45", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  {id: 447, time: "00:06", destination: "東京", type: "各駅停車", direction: "up", day: "holiday"},
+
+  // 土曜休日・下り（127件）
+  {id: 448, time: "05:03", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 449, time: "05:16", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 450, time: "05:28", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 451, time: "05:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 452, time: "05:52", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 453, time: "06:03", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"}, // ◆ 運転日注意
+  {id: 454, time: "06:08", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 455, time: "06:22", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 456, time: "06:39", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 457, time: "06:46", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 458, time: "06:58", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 459, time: "07:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 460, time: "07:18", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 461, time: "07:22", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 462, time: "07:29", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 463, time: "07:41", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 464, time: "07:45", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 465, time: "07:49", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 466, time: "07:58", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 467, time: "08:01", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 468, time: "08:08", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 469, time: "08:11", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 470, time: "08:18", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 471, time: "08:25", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 472, time: "08:32", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 473, time: "08:39", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 474, time: "08:43", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 475, time: "08:46", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 476, time: "08:53", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 477, time: "08:58", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 478, time: "09:02", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 479, time: "09:06", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 480, time: "09:10", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 481, time: "09:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 482, time: "09:22", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 483, time: "09:25", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 484, time: "09:36", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 485, time: "09:44", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 486, time: "09:51", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 487, time: "10:02", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 488, time: "10:05", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 489, time: "10:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 490, time: "10:18", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 491, time: "10:24", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 492, time: "10:35", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 493, time: "10:49", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 494, time: "11:04", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 495, time: "11:22", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 496, time: "11:35", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 497, time: "11:50", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 498, time: "12:04", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 499, time: "12:21", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 500, time: "12:35", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 501, time: "12:50", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 502, time: "13:04", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 503, time: "13:19", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 504, time: "13:35", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 505, time: "13:50", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 506, time: "14:04", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 507, time: "14:22", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 508, time: "14:35", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 509, time: "14:50", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 510, time: "15:04", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 511, time: "15:20", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 512, time: "15:35", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 513, time: "15:51", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 514, time: "16:04", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 515, time: "16:18", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 516, time: "16:31", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 517, time: "16:35", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 518, time: "16:42", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 519, time: "16:50", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 520, time: "16:54", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 521, time: "17:02", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 522, time: "17:07", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 523, time: "17:09", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 524, time: "17:23", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 525, time: "17:27", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 526, time: "17:31", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 527, time: "17:37", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 528, time: "17:44", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 529, time: "17:47", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 530, time: "17:52", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 531, time: "18:05", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 532, time: "18:13", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 533, time: "18:23", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 534, time: "18:27", destination: "君津", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 535, time: "18:30", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 536, time: "18:34", destination: "上総一ノ宮", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 537, time: "18:40", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 538, time: "18:43", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 539, time: "18:52", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 540, time: "18:56", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 541, time: "19:01", destination: "上総一ノ宮・成東", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 542, time: "19:10", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 543, time: "19:15", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 544, time: "19:25", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 545, time: "19:31", destination: "君津", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 546, time: "19:40", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 547, time: "19:46", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 548, time: "19:56", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 549, time: "20:00", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 550, time: "20:04", destination: "上総一ノ宮", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 551, time: "20:10", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 552, time: "20:18", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 553, time: "20:23", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 554, time: "20:28", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 555, time: "20:40", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 556, time: "20:49", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 557, time: "20:54", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 558, time: "21:14", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 559, time: "21:24", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 560, time: "21:31", destination: "海浜幕張", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 561, time: "21:39", destination: "君津", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 562, time: "21:58", destination: "上総一ノ宮", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 563, time: "22:04", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 564, time: "22:16", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 565, time: "22:35", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 566, time: "22:51", destination: "君津", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 567, time: "23:00", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 568, time: "23:14", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 569, time: "23:27", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 570, time: "23:37", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 571, time: "23:49", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+
+  {id: 572, time: "00:03", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 573, time: "00:20", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+  {id: 574, time: "00:39", destination: "蘇我", type: "各駅停車", direction: "down", day: "holiday"},
+
 ]
 
 let nextTimetableId = 1;
 
-// 停車駅データ
+for (let train of timetable) {
+  if (train.id >= nextTimetableId) {
+    nextTimetableId = train.id + 1;
+  }
+}
 
 const routes = [
   {
@@ -193,20 +853,6 @@ const routes = [
     ]
   },
 
-   {
-    destination: "東京",
-    type: "快速",
-    direction: "up",
-    stops: [
-      "南船橋",
-      "新浦安",
-      "舞浜",
-      "新木場",
-      "八丁堀",
-      "東京"
-    ]
-  },
-
   {
     destination: "蘇我",
     type: "各駅停車",
@@ -220,20 +866,7 @@ const routes = [
     "蘇我"
     ]
   },
-  {
-   destination: "蘇我",
-    type: "快速",
-    direction: "down",
-    stops: [
-    "海浜幕張",
-    "検見川浜",
-    "稲毛海岸",
-    "千葉みなと",
-    "蘇我"
-    ]
-  },
-
-
+  
   {
     destination:"海浜幕張",
     type:"各駅停車",
@@ -322,7 +955,7 @@ const routes = [
 
    {
     destination:"大宮",
-    type:"各駅停車",
+    type:"各駅停車(しもうさ号)",
     direction:"up",
     stops: [
         "南船橋",
@@ -345,23 +978,131 @@ const routes = [
     "武蔵浦和",
     "大宮",
     ]
-  }
+  },
+
+  {
+  destination: "君津",
+  type: "各駅停車",
+  direction: "down",
+  stops: [
+    "幕張豊砂",
+    "海浜幕張",
+    "検見川浜",
+    "稲毛海岸",
+    "千葉みなと",
+    "蘇我",
+    "浜野",
+    "八幡宿",
+    "五井",
+    "姉ケ崎",
+    "長浦",
+    "袖ケ浦",
+    "巌根",
+    "木更津",
+    "君津"
+  ]
+},
+
+{
+  destination: "上総一ノ宮",
+  type: "各駅停車",
+  direction: "down",
+  stops: [
+    "幕張豊砂",
+    "海浜幕張",
+    "検見川浜",
+    "稲毛海岸",
+    "千葉みなと",
+    "蘇我",
+    "鎌取",
+    "誉田",
+    "土気",
+    "大網",
+    "永田",
+    "本納",
+    "新茂原",
+    "茂原",
+    "八積",
+    "上総一ノ宮"
+  ]
+},
+
+{
+  destination: "誉田",
+  type: "各駅停車",
+  direction: "down",
+  stops: [
+    "幕張豊砂",
+    "海浜幕張",
+    "検見川浜",
+    "稲毛海岸",
+    "千葉みなと",
+    "蘇我",
+    "鎌取",
+    "誉田"
+  ]
+},
+
+{
+  destination: "上総一ノ宮・成東",
+  type: "各駅停車",
+  direction: "down",
+  stops: [
+    "幕張豊砂",
+    "海浜幕張",
+    "検見川浜",
+    "稲毛海岸",
+    "千葉みなと",
+    "蘇我",
+    "鎌取",
+    "誉田（列車分割）",
+    "土気",
+    "大網",
+    "上総一ノ宮方面：永田 → 本納 → 新茂原 → 茂原 → 八積 → 上総一ノ宮",
+    "成東方面：福俵 → 東金 → 求名 → 成東"
+  ]
+}
 ];
 
-for (let train of timetable) {
-  if (train.id >= nextTimetableId) {
-    nextTimetableId = train.id + 1;
-  }
-}
+function timetableTime(time) {
 
+  const hour = Number(time.split(":")[0]);
+  const minute = Number(time.split(":")[1]);
+
+  let total = hour * 60 + minute;
+
+  if (hour < 4) {
+    total = total + 1440;
+  }
+
+  return total;
+}
 
 function timetableRows() {
   return timetable.map((train, number) => {
     return {train: train, number: number};
   }).sort((a, b) => {
-    return a.train.time.localeCompare(b.train.time);
+    return timetableTime(a.train.time) -
+           timetableTime(b.train.time);
   });
 }
+
+function findTimetableRoute(train) {
+
+  for (let route of routes) {
+
+    if (route.destination === train.destination &&
+        route.type === train.type &&
+        route.direction === train.direction) {
+
+      return route;
+
+    }
+  }
+
+  return null;
+}
+
 
 app.get("/timetable", (req, res) => {
 
@@ -398,7 +1139,6 @@ app.get("/timetable", (req, res) => {
 
 });
 
-
 app.get("/timetable/search", (req, res) => {
 
   const time = req.query.time || "";
@@ -412,9 +1152,11 @@ app.get("/timetable/search", (req, res) => {
     row.train.day === day
   );
 
+  if (time !== "") {
   data = data.filter(row =>
-    row.train.time >= time
+    timetableTime(row.train.time) >= timetableTime(time)
   );
+}
 
   if (direction !== "") {
     data = data.filter(row =>
@@ -422,7 +1164,27 @@ app.get("/timetable/search", (req, res) => {
     );
   }
 
+if (direction === "") {
+
+  const up = data.filter(row =>
+    row.train.direction === "up"
+  ).slice(0, 3);
+
+  const down = data.filter(row =>
+    row.train.direction === "down"
+  ).slice(0, 3);
+
+  data = up;
+
+  for (let row of down) {
+    data.push(row);
+  }
+
+} else {
+
   data = data.slice(0, 3);
+
+}
 
   res.render("timetable", {
     data: data,
@@ -441,9 +1203,6 @@ app.get("/timetable/create", (req, res) => {
   res.redirect("/public/timetable_new.html");
 
 });
-
-
-// Read（詳細表示）
 
 app.get("/timetable/:number", (req, res) => {
 
@@ -474,8 +1233,6 @@ res.render("timetable_detail", {
 });
 
 });
-
-
 
 app.get("/timetable/delete/:number", (req, res) => {
 
@@ -531,10 +1288,19 @@ app.get("/timetable/edit/:number", (req, res) => {
     return res.status(404).send("列車情報がありません");
   }
 
-  res.render("timetable_edit", {
-    number: number,
-    data: detail
-  });
+const route = findTimetableRoute(detail);
+
+let stops = [];
+
+if (route !== null) {
+  stops = route.stops;
+}
+
+res.render("timetable_edit", {
+  number: number,
+  data: detail,
+  stops: stops
+});
 
 });
 
@@ -562,6 +1328,92 @@ app.post("/timetable/update/:number", (req, res) => {
   res.redirect("/timetable?day=" + day);
 
 });
+
+app.post("/timetable/stops/update/:number", (req, res) => {
+
+  const number = Number(req.params.number);
+  const train = timetable[number];
+
+  if (!train) {
+    return res.status(404).send("列車情報がありません");
+  }
+
+  let route = findTimetableRoute(train);
+
+  const action = req.body.action;
+  const index = Number(req.body.index);
+  const station = req.body.station;
+
+  if (action === "add") {
+
+    if (!station || station.trim() === "") {
+      return res.status(400).send("駅名を入力してください");
+    }
+
+    if (route === null) {
+
+      route = {
+        destination: train.destination,
+        type: train.type,
+        direction: train.direction,
+        stops: []
+      };
+
+      routes.push(route);
+    }
+
+    route.stops.push(station.trim());
+
+  } else {
+
+    if (route === null || !route.stops[index]) {
+      return res.status(404).send("停車駅がありません");
+    }
+
+    const stops = route.stops;
+
+    // 停車駅名の変更
+    if (action === "rename") {
+
+      if (!station || station.trim() === "") {
+        return res.status(400).send("駅名を入力してください");
+      }
+
+      stops[index] = station.trim();
+
+    }
+
+    if (action === "delete") {
+      stops.splice(index, 1);
+    }
+
+    if (action === "up" && index > 0) {
+
+      const temp = stops[index];
+
+      stops[index] = stops[index - 1];
+
+      stops[index - 1] = temp;
+
+    }
+    if (action === "down" && index < stops.length - 1) {
+
+      const temp = stops[index];
+
+      stops[index] = stops[index + 1];
+
+      stops[index + 1] = temp;
+
+    }
+
+  }
+
+ res.redirect("/timetable/edit/" + number);
+
+});
+
+
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
 
 
