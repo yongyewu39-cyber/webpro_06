@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8">
+  <title>レシピの新規登録</title>
+
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+
+    td {
+      border: 1px solid gray;
+      padding: 10px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>レシピの新規登録</h1>
+
+  <form action="/recipe" method="post">
+
+    <p>
+      アイテム名：
+      <input type="text" name="name" required>
+    </p>
+
+    <p>
+
+      分類：
+
+      <select name="category">
+
+        <option value="道具">道具</option>
+        <option value="武器">武器</option>
+        <option value="防具">防具</option>
+        <option value="建築">建築</option>
+        <option value="生活用品">生活用品</option>
+        <option value="レッドストーン">レッドストーン</option>
+        <option value="素材">素材</option>
+        <option value="食料">食料</option>
+        <option value="その他">その他</option>
+
+      </select>
+
+    </p>
+
+    <p>
+      作成個数：
+      <input type="number" name="count" min="1" required>
+    </p>
+
+    <h2>クラフトレシピ</h2>
+
+    <table>
+
+      <tr>
+        <td><input type="text" name="cell1"></td>
+        <td><input type="text" name="cell2"></td>
+        <td><input type="text" name="cell3"></td>
+      </tr>
+
+      <tr>
+        <td><input type="text" name="cell4"></td>
+        <td><input type="text" name="cell5"></td>
+        <td><input type="text" name="cell6"></td>
+      </tr>
+
+      <tr>
+        <td><input type="text" name="cell7"></td>
+        <td><input type="text" name="cell8"></td>
+        <td><input type="text" name="cell9"></td>
+      </tr>
+
+    </table>
+
+    <p>素材を置かないマスは空欄のままにする．</p>
+
+    <input type="submit" value="登録">
+
+  </form>
+
+  <p><a href="/recipe">一覧に戻る</a></p>
+
+</body>
+
+</html>

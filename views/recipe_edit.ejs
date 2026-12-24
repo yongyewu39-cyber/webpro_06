@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8">
+  <title>レシピの編集</title>
+
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+
+    td {
+      border: 1px solid gray;
+      padding: 10px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>レシピの編集</h1>
+
+  <form action="/recipe/update/<%= number %>" method="post">
+
+    <p>
+      アイテム名：
+      <input type="text" name="name"
+             value="<%= data.name %>" required>
+    </p>
+
+    <p>
+
+      分類：
+
+      <select name="category">
+
+        <% for (let category of categories) { %>
+
+          <option value="<%= category %>"
+            <% if (data.category === category) { %>selected<% } %>>
+            <%= category %>
+          </option>
+
+        <% } %>
+
+      </select>
+
+    </p>
+
+    <p>
+      作成個数：
+      <input type="number" name="count"
+             value="<%= data.count %>" min="1" required>
+    </p>
+
+    <h2>クラフトレシピ</h2>
+
+    <table>
+
+      <% for (let i = 0; i < 3; i++) { %>
+
+        <tr>
+
+          <% for (let j = 0; j < 3; j++) { %>
+
+            <td>
+
+              <input type="text"
+                     name="cell<%= i * 3 + j + 1 %>"
+                     value="<%= data.recipe[i][j] %>">
+
+            </td>
+
+          <% } %>
+
+        </tr>
+
+      <% } %>
+
+    </table>
+
+    <p>素材を置かないマスは空欄のままにする．</p>
+
+    <input type="submit" value="更新">
+
+  </form>
+
+  <p><a href="/recipe/<%= number %>">詳細画面に戻る</a></p>
+
+  <p><a href="/recipe">一覧に戻る</a></p>
+
+</body>
+
+</html>

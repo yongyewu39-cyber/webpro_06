@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8">
+  <title><%= data.name %>のレシピ</title>
+
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+
+    td {
+      border: 2px solid gray;
+      width: 120px;
+      height: 120px;
+      background-color: #eeeeee;
+      text-align: center;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1><%= data.name %></h1>
+
+  <p>ID：<%= data.id %></p>
+
+  <p>分類：<%= data.category %></p>
+
+  <h2>クラフトレシピ</h2>
+
+  <table>
+
+    <% for (let row of data.recipe) { %>
+
+      <tr>
+
+        <% for (let material of row) { %>
+
+          <td><%= material %></td>
+
+        <% } %>
+
+      </tr>
+
+    <% } %>
+
+  </table>
+
+  <p>作成個数：<%= data.count %>個</p>
+
+  <p><a href="/recipe/edit/<%= number %>">編集</a></p>
+
+  <p><a href="/recipe/delete/<%= number %>">削除</a></p>
+
+
+  <% if (keyword !== "") { %>
+
+    <p>
+
+      <a href="/recipe/search?keyword=<%= encodeURIComponent(keyword) %>">
+        検索結果に戻る
+      </a>
+
+    </p>
+
+  <% } %>
+
+
+  <p><a href="/recipe">一覧に戻る</a></p>
+
+</body>
+
+</html>

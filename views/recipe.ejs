@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8">
+  <title>Minecraftレシピ参照システム</title>
+
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid gray;
+      padding: 6px 12px;
+    }
+
+    th {
+      background-color: #eeeeee;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>Minecraftレシピ参照システム</h1>
+
+  <form action="/recipe/search" method="get">
+
+    アイテム名：
+
+    <input type="text" name="keyword" value="<%= keyword %>">
+
+    <input type="submit" value="検索">
+
+  </form>
+
+  <% if (searched) { %>
+
+    <h2>検索結果</h2>
+
+    <p><a href="/recipe">一覧に戻る</a></p>
+
+  <% } else { %>
+
+    <h2>アイテム一覧</h2>
+
+  <% } %>
+
+
+  <% for (let category of categories) { %>
+
+    <% const items = data.filter(row =>
+      row.item.category === category); %>
+
+    <% if (items.length > 0) { %>
+
+      <h3><%= category %></h3>
+
+      <table>
+
+        <tr>
+          <th>アイテム名</th>
+          <th>作成個数</th>
+        </tr>
+
+        <% for (let row of items) { %>
+
+          <tr>
+
+            <td>
+
+              <a href="/recipe/<%= row.number %>?keyword=<%= encodeURIComponent(keyword) %>">
+                <%= row.item.name %>
+              </a>
+
+            </td>
+
+            <td><%= row.item.count %></td>
+
+          </tr>
+
+        <% } %>
+
+      </table>
+
+    <% } %>
+
+  <% } %>
+
+
+  <% if (data.length === 0) { %>
+
+    <p>該当するアイテムがありません．</p>
+
+  <% } %>
+
+
+  <p><a href="/recipe/create">アイテムの新規登録</a></p>
+
+</body>
+
+</html>
