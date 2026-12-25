@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>武器情報の新規登録</title>
+</head>
+
+<body>
+
+    <h1>武器情報の新規登録</h1>
+
+    <form action="/weapon" method="post">
+
+        <p>
+            武器名：
+            <input type="text" name="name" required>
+        </p>
+
+        <p>
+            武器種別：
+
+            <select name="category">
+                <option value="AR">アサルトライフル</option>
+                <option value="SMG">サブマシンガン</option>
+                <option value="LMG">ライトマシンガン</option>
+                <option value="MR">マークスマン</option>
+                <option value="SR">スナイパーライフル</option>
+                <option value="SG">ショットガン</option>
+                <option value="HG">ピストル</option>
+                <option value="SP">特殊武器</option>
+                <option value="TH">投げ物</option>
+                <option value="OT">その他</option>
+            </select>
+
+        </p>
+
+        <p>
+            武器の区分：
+
+            <select name="group">
+                <option value="通常武器">通常武器</option>
+                <option value="ケアパッケージ武器">ケアパッケージ武器</option>
+                <option value="特殊武器">特殊武器</option>
+                <option value="投げ物">投げ物</option>
+                <option value="その他">その他</option>
+            </select>
+
+        </p>
+
+        <p>
+            弾薬の種類：
+            <input type="text" name="ammo" required>
+        </p>
+
+        <p>
+            胴体ダメージ：
+            <input type="number" name="damage" min="0" step="any">
+        </p>
+
+        <p>
+            頭部ダメージ：
+            <input type="number" name="headDamage" min="0" step="any">
+        </p>
+
+        <p>
+            脚部ダメージ：
+            <input type="number" name="legDamage" min="0" step="any">
+        </p>
+
+        <p>
+            連射速度（RPM）：
+            <input type="number" name="rate" min="0" step="any">
+        </p>
+
+        <p>
+            基本装弾数：
+            <input type="number" name="magazine" min="0" step="1">
+        </p>
+
+        <p>
+            射撃モード：
+            <input type="text" name="fireMode" required>
+        </p>
+
+        <p>
+            対象シーズン：
+            <input type="number" name="season" value="31" min="1" step="1" required>
+        </p>
+
+        <p>補足情報：</p>
+
+        <textarea name="note" rows="4" cols="40"></textarea>
+
+        <p>
+            <input type="submit" value="登録">
+        </p>
+
+    </form>
+
+    <p>
+        <a href="/weapon">一覧に戻る</a>
+    </p>
+
+</body>
+
+</html>

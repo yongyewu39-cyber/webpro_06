@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>武器の詳細情報</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 8px 12px;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1><%= data.name %></h1>
+
+    <table>
+
+        <tr>
+            <th>管理番号</th>
+            <td><%= data.id %></td>
+        </tr>
+
+        <tr>
+            <th>対象シーズン</th>
+            <td>Season <%= data.season %></td>
+        </tr>
+
+        <tr>
+            <th>武器種別</th>
+            <td><%= categoryNames[data.category] %></td>
+        </tr>
+
+        <tr>
+            <th>武器の区分</th>
+            <td><%= data.group %></td>
+        </tr>
+
+        <tr>
+            <th>弾薬の種類</th>
+            <td><%= data.ammo %></td>
+        </tr>
+
+        <tr>
+            <th>胴体ダメージ</th>
+            <td><%= data.damage %></td>
+        </tr>
+
+        <tr>
+            <th>頭部ダメージ</th>
+            <td><%= data.headDamage %></td>
+        </tr>
+
+        <tr>
+            <th>脚部ダメージ</th>
+            <td><%= data.legDamage %></td>
+        </tr>
+
+        <tr>
+            <th>連射速度（RPM）</th>
+            <td><%= data.rate %></td>
+        </tr>
+
+        <tr>
+            <th>基本装弾数</th>
+            <td><%= data.magazine %></td>
+        </tr>
+
+        <tr>
+            <th>射撃モード</th>
+            <td><%= data.fireMode %></td>
+        </tr>
+
+        <tr>
+            <th>補足情報</th>
+            <td><%= data.note %></td>
+        </tr>
+
+    </table>
+
+    <p>※数値が空欄の場合は未登録，または該当する項目がないことを表す．</p>
+
+    <p>
+        <a href="/weapon/edit/<%= number %>">編集</a>
+    </p>
+
+    <p>
+        <a href="/weapon/delete/<%= number %>">削除</a>
+    </p>
+
+    <p>
+        <a href="/weapon?category=<%= encodeURIComponent(category) %>&group=<%= encodeURIComponent(group) %>">
+            元の武器一覧に戻る
+        </a>
+    </p>
+
+    <p>
+        <a href="/weapon">すべての武器一覧に戻る</a>
+    </p>
+
+</body>
+
+</html>

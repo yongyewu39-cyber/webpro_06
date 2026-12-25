@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>武器情報の編集</title>
+</head>
+
+<body>
+
+    <h1>武器情報の編集</h1>
+
+    <form action="/weapon/update/<%= number %>" method="post">
+
+        <p>
+            武器名：
+            <input type="text" name="name"
+                value="<%= data.name %>" required>
+        </p>
+
+        <p>
+            武器種別：
+
+            <select name="category">
+
+                <% for (let c of categories) { %>
+
+                    <option value="<%= c %>"
+                        <% if (data.category === c) { %>
+                            selected
+                        <% } %>>
+                        <%= categoryNames[c] %>
+                    </option>
+
+                <% } %>
+
+            </select>
+
+        </p>
+
+        <p>
+            武器の区分：
+
+            <select name="group">
+
+                <% for (let g of groups) { %>
+
+                    <option value="<%= g %>"
+                        <% if (data.group === g) { %>
+                            selected
+                        <% } %>>
+                        <%= g %>
+                    </option>
+
+                <% } %>
+
+            </select>
+
+        </p>
+
+        <p>
+            弾薬の種類：
+            <input type="text" name="ammo"
+                value="<%= data.ammo %>" required>
+        </p>
+
+        <p>
+            胴体ダメージ：
+            <input type="number" name="damage" min="0" step="any"
+                value="<%= data.damage %>">
+        </p>
+
+        <p>
+            頭部ダメージ：
+            <input type="number" name="headDamage" min="0" step="any"
+                value="<%= data.headDamage %>">
+        </p>
+
+        <p>
+            脚部ダメージ：
+            <input type="number" name="legDamage" min="0" step="any"
+                value="<%= data.legDamage %>">
+        </p>
+
+        <p>
+            連射速度（RPM）：
+            <input type="number" name="rate" min="0" step="any"
+                value="<%= data.rate %>">
+        </p>
+
+        <p>
+            基本装弾数：
+            <input type="number" name="magazine" min="0" step="1"
+                value="<%= data.magazine %>">
+        </p>
+
+        <p>
+            射撃モード：
+            <input type="text" name="fireMode"
+                value="<%= data.fireMode %>" required>
+        </p>
+
+        <p>
+            対象シーズン：
+            <input type="number" name="season" min="1" step="1"
+                value="<%= data.season %>" required>
+        </p>
+
+        <p>補足情報：</p>
+
+        <textarea name="note" rows="4" cols="40"><%= data.note %></textarea>
+
+        <p>
+            <input type="submit" value="更新">
+        </p>
+
+    </form>
+
+    <p>
+        <a href="/weapon/<%= number %>">詳細画面に戻る</a>
+    </p>
+
+    <p>
+        <a href="/weapon">一覧に戻る</a>
+    </p>
+
+</body>
+
+</html>

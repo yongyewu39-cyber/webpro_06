@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Apex Legends 武器参照システム</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 500px;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 8px 12px;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        .menu a {
+            display: inline-block;
+            padding: 8px;
+            margin: 4px;
+            border: 1px solid gray;
+        }
+
+        .selected {
+            background-color: #dddddd;
+            font-weight: bold;
+        }
+
+        .group-title {
+            color: #a52a2a;
+            border-bottom: 2px solid #a52a2a;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Apex Legends 武器参照システム</h1>
+
+    <h2>武器の区分</h2>
+
+    <div class="menu">
+
+        <a href="/weapon">すべて</a>
+
+        <% for (let g of groups) { %>
+
+            <a href="/weapon?group=<%= encodeURIComponent(g) %>"
+                <% if (group === g) { %>
+                    class="selected"
+                <% } %>>
+                <%= g %>
+            </a>
+
+        <% } %>
+
+    </div>
+
+
+    <% if (group !== "特殊武器" &&
+           group !== "投げ物" &&
+           group !== "その他") { %>
+
+        <h2>武器種別</h2>
+
+        <div class="menu">
+
+            <a href="/weapon?group=<%= encodeURIComponent(group) %>">
+                すべて
+            </a>
+
+            <% for (let c of categories) { %>
+
+                <% if (c !== "SP" && c !== "TH" && c !== "OT") { %>
+
+                    <a href="/weapon?category=<%= c %>&group=<%= encodeURIComponent(group) %>"
+                        <% if (category === c) { %>
+                            class="selected"
+                        <% } %>>
+                        <%= categoryNames[c] %>
+                    </a>
+
+                <% } %>
+
+            <% } %>
+
+        </div>
+
+    <% } %>
+
+
+    <p>
+        表示件数：<%= data.length %>件
+    </p>
+
+    <p>
+        <a href="/weapon/create">武器の新規登録</a>
+    </p>
+
+
+    <% if (data.length === 0) { %>
+
+        <p>該当する武器がありません．</p>
+
+    <% } %>
+
+
+    <% for (let g of groups) { %>
+
+        <%
+        const groupItems = data.filter(row =>
+            row.item.group === g
+        );
+        %>
+
+        <% if (groupItems.length > 0) { %>
+
+            <h2 class="group-title"><%= g %></h2>
+
+            <% for (let c of categories) { %>
+
+                <%
+                const items = groupItems.filter(row =>
+                    row.item.category === c
+                );
+                %>
+
+                <% if (items.length > 0) { %>
+
+                    <h3><%= categoryNames[c] %></h3>
+
+                    <table>
+
+                        <tr>
+                            <th>武器名</th>
+                            <th>弾薬</th>
+                            <th>シーズン</th>
+                        </tr>
+
+                        <% for (let row of items) { %>
+
+                            <tr>
+
+                                <td>
+                                    <a href="/weapon/<%= row.number %>?category=<%= category %>&group=<%= encodeURIComponent(group) %>">
+                                        <%= row.item.name %>
+                                    </a>
+                                </td>
+
+                                <td><%= row.item.ammo %></td>
+                                <td><%= row.item.season %></td>
+
+                            </tr>
+
+                        <% } %>
+
+                    </table>
+
+                <% } %>
+
+            <% } %>
+
+        <% } %>
+
+    <% } %>
+
+</body>
+
+</html>

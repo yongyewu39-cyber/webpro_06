@@ -2047,6 +2047,315 @@ app.get("/recipe/delete/:number", (req, res) => {
 
 });
 
+// Apex Legendsの武器参照システム
+
+const weaponCategories = [
+    "AR", "SMG", "LMG", "MR", "SR", "SG", "HG", "SP", "TH", "OT"
+];
+
+const weaponCategoryNames = {
+    AR: "アサルトライフル",
+    SMG: "サブマシンガン",
+    LMG: "ライトマシンガン",
+    MR: "マークスマン",
+    SR: "スナイパーライフル",
+    SG: "ショットガン",
+    HG: "ピストル",
+    SP: "特殊武器",
+    TH: "投げ物",
+    OT: "その他"
+};
+
+const weaponGroups = [
+    "通常武器",
+    "ケアパッケージ武器",
+    "特殊武器",
+    "投げ物",
+    "その他",
+];
+
+const weapons = [
+
+    // アサルトライフル
+    {id: 1, name: "R-301カービン", category: "AR", group: "通常武器", ammo: "ライト", damage: 15, headDamage: 20, legDamage: 11, rate: 810, magazine: 21, fireMode: "フルオート・単発", note: ""},
+    {id: 2, name: "VK-47フラットライン", category: "AR", group: "通常武器", ammo: "ヘビー", damage: 20, headDamage: 26, legDamage: 15, rate: 600, magazine: 19, fireMode: "フルオート・単発", note: ""},
+    {id: 3, name: "ヘムロックバーストAR", category: "AR", group: "通常武器", ammo: "ヘビー", damage: 21, headDamage: 29, legDamage: 16, rate: 474.9, magazine: 21, fireMode: "3点バースト・単発", note: "シーズン31で通常のバーストARに変更"},
+    {id: 4, name: "ネメシスバーストAR", category: "AR", group: "通常武器", ammo: "エネルギー", damage: 17, headDamage: 22, legDamage: 13, rate: 503.5, magazine: 16, fireMode: "4点バースト", note: "連射速度はチャージ0%の場合"},
+    {id: 5, name: "ハボックライフル", category: "AR", group: "通常武器", ammo: "エネルギー", damage: 20, headDamage: 26, legDamage: 15, rate: 672, magazine: 18, fireMode: "フルオート", note: "射撃開始前にチャージが必要"},
+
+    // サブマシンガン
+    {id: 6, name: "R-99", category: "SMG", group: "通常武器", ammo: "ライト", damage: 12, headDamage: 15, legDamage: 10, rate: 1080, magazine: 18, fireMode: "フルオート", note: ""},
+    {id: 7, name: "C.A.R. SMG", category: "SMG", group: "通常武器", ammo: "ライト・ヘビー", damage: 13, headDamage: 16, legDamage: 10, rate: 930, magazine: 20, fireMode: "フルオート", note: "2026年12月9日のダメージ調整を反映"},
+    {id: 8, name: "ボルトSMG", category: "SMG", group: "通常武器", ammo: "エネルギー", damage: 16, headDamage: 20, legDamage: 13, rate: 720, magazine: 20, fireMode: "フルオート", note: ""},
+    {id: 9, name: "オルタネーター", category: "SMG", group: "通常武器", ammo: "ライト", damage: 18, headDamage: 23, legDamage: 14, rate: 600, magazine: 18, fireMode: "フルオート", note: "通常射撃時の数値"},
+    {id: 10, name: "プラウラーバーストPDW", category: "SMG", group: "通常武器", ammo: "ヘビー", damage: 16, headDamage: 20, legDamage: 13, rate: 713.5, magazine: 20, fireMode: "5点バースト", note: ""},
+
+    // ライトマシンガン
+    {id: 11, name: "ディヴォーションLMG", category: "LMG", group: "通常武器", ammo: "エネルギー", damage: 16, headDamage: 20, legDamage: 14, rate: 900, magazine: 36, fireMode: "フルオート", note: "連射速度は最大加速時"},
+    {id: 12, name: "L-スターEMG", category: "LMG", group: "通常武器", ammo: "エネルギー", damage: 19, headDamage: 24, legDamage: 16, rate: 600, magazine: null, fireMode: "フルオート", note: "22発でオーバーヒートする"},
+    {id: 13, name: "M600スピットファイア", category: "LMG", group: "通常武器", ammo: "ライト", damage: 21, headDamage: 26, legDamage: 18, rate: 540, magazine: 35, fireMode: "フルオート", note: ""},
+    {id: 14, name: "ランページLMG", category: "LMG", group: "通常武器", ammo: "ヘビー", damage: 29, headDamage: 36, legDamage: 25, rate: 300, magazine: 28, fireMode: "フルオート", note: "連射速度はチャージなしの場合"},
+
+    // マークスマン
+    {id: 15, name: "G7スカウト", category: "MR", group: "通常武器", ammo: "ライト", damage: 33, headDamage: 48, legDamage: 25, rate: 246, magazine: 10, fireMode: "単発", note: ""},
+    {id: 16, name: "トリプルテイク", category: "MR", group: "通常武器", ammo: "エネルギー", damage: 66, headDamage: 99, legDamage: 60, rate: 90, magazine: 6, fireMode: "単発", note: "3発すべて命中した場合のダメージ・ADS時の連射速度"},
+    {id: 17, name: "ボセックコンパウンドボウ", category: "MR", group: "通常武器", ammo: "矢", damage: 60, headDamage: 90, legDamage: 48, rate: 133.3, magazine: null, fireMode: "単発", note: "最大まで弓を引いた場合"},
+
+    // スナイパーライフル
+    {id: 18, name: "ロングボウDMR", category: "SR", group: "通常武器", ammo: "スナイパー", damage: 60, headDamage: 108, legDamage: 48, rate: 78, magazine: 6, fireMode: "単発", note: ""},
+    {id: 19, name: "センチネル", category: "SR", group: "通常武器", ammo: "スナイパー", damage: 70, headDamage: 126, legDamage: 63, rate: 37.5, magazine: 4, fireMode: "単発", note: "チャージなしの場合"},
+    {id: 20, name: "チャージライフル", category: "SR", group: "通常武器", ammo: "スナイパー", damage: 75, headDamage: 135, legDamage: 67, rate: 78, magazine: 6, fireMode: "単発", note: "距離によってダメージが変化する"},
+
+    // ショットガン
+    {id: 21, name: "EVA-8オート", category: "SG", group: "通常武器", ammo: "ショットガン", damage: 56, headDamage: 56, legDamage: 56, rate: 168, magazine: 8, fireMode: "フルオート", note: "8ペレットすべて命中した場合"},
+    {id: 22, name: "マスティフ", category: "SG", group: "通常武器", ammo: "ショットガン", damage: 95, headDamage: 95, legDamage: 95, rate: 66, magazine: 5, fireMode: "単発", note: "5ペレットすべて命中した場合"},
+    {id: 23, name: "ピースキーパー", category: "SG", group: "通常武器", ammo: "ショットガン", damage: 99, headDamage: 99, legDamage: 99, rate: 54.5, magazine: 5, fireMode: "単発", note: "9ペレットすべて命中した場合"},
+
+    // ピストル
+    {id: 24, name: "P2020", category: "HG", group: "通常武器", ammo: "ライト", damage: 24, headDamage: 30, legDamage: 22, rate: 420, magazine: 9, fireMode: "単発", note: ""},
+    {id: 25, name: "P2020（アキンボ）", category: "HG", group: "通常武器", ammo: "ライト", damage: 24, headDamage: 30, legDamage: 22, rate: 480, magazine: 18, fireMode: "フルオート", note: "二丁持ち"},
+    {id: 26, name: "RE-45バースト", category: "HG", group: "通常武器", ammo: "エネルギー", damage: 16, headDamage: 20, legDamage: 14, rate: 750, magazine: 15, fireMode: "3点バースト", note: ""},
+    {id: 27, name: "ウィングマン", category: "HG", group: "通常武器", ammo: "ヘビー", damage: 45, headDamage: 68, legDamage: 40, rate: 168, magazine: 5, fireMode: "単発", note: "シーズン31でヘビーアモに変更"},
+    {id: 28, name: "ウィングマン（アキンボ）", category: "HG", group: "通常武器", ammo: "ヘビー", damage: 45, headDamage: 56, legDamage: 40, rate: 227, magazine: 10, fireMode: "2点バースト", note: "シーズン31で追加された二丁持ち"},
+
+    // ケアパッケージ武器
+    {id: 29, name: "30-30リピーター", category: "MR", group: "ケアパッケージ武器", ammo: "専用ヘビー弾", damage: 51, headDamage: 71, legDamage: 43, rate: 87.6, magazine: 6, fireMode: "単発", note: "チャージなし・ADS時の数値"},
+    {id: 30, name: "クレーバー", category: "SR", group: "ケアパッケージ武器", ammo: "専用スナイパー弾", damage: 150, headDamage: 210, legDamage: 120, rate: 37.5, magazine: 4, fireMode: "単発", note: ""},
+    {id: 31, name: "モザンビーク（アキンボ）", category: "SG", group: "ケアパッケージ武器", ammo: "専用ショットガン弾", damage: 54, headDamage: 69, legDamage: 54, rate: 186, magazine: 10, fireMode: "フルオート", note: "3ペレットすべて命中した場合"},
+
+    // 特殊武器
+    {id: 32, name: "投げナイフ", category: "SP", group: "特殊武器", ammo: "なし", damage: null, headDamage: null, legDamage: null, rate: null, magazine: null, fireMode: "投擲", note: "ガンゲーム・射撃訓練場用。現行ダメージ未確認"},
+    {id: 33, name: "シーラ", category: "SP", group: "特殊武器", ammo: "専用弾薬", damage: 14, headDamage: 28, legDamage: null, rate: 1200, magazine: null, fireMode: "フルオート", note: "ランパートのアルティメット"},
+    {id: 34, name: "スナイパーズマーク", category: "SP", group: "特殊武器", ammo: "専用弾薬", damage: 50, headDamage: 75, legDamage: null, rate: null, magazine: null, fireMode: "単発", note: "ヴァンテージのアルティメット"},
+
+    // 投げ物
+    {id: 35, name: "フラググレネード", category: "TH", group: "投げ物", ammo: "なし", damage: null, headDamage: null, legDamage: null, rate: null, magazine: null, fireMode: "投擲", note: "爆発中心でのダメージ値は100"},
+    {id: 36, name: "アークスター", category: "TH", group: "投げ物", ammo: "なし", damage: null, headDamage: null, legDamage: null, rate: null, magazine: null, fireMode: "投擲", note: "直撃と爆発でダメージが異なる"},
+    {id: 37, name: "テルミットグレネード", category: "TH", group: "投げ物", ammo: "なし", damage: null, headDamage: null, legDamage: null, rate: null, magazine: null, fireMode: "投擲", note: "炎による継続ダメージ"}
+];
+
+for (let weapon of weapons) {
+    weapon.season = 31;
+}
+
+let nextWeaponId = 1;
+
+for (let weapon of weapons) {
+    if (weapon.id >= nextWeaponId) {
+        nextWeaponId = weapon.id + 1;
+    }
+}
+
+function weaponRows() {
+    return weapons.map((item, number) => {
+        return {item: item, number: number};
+    });
+}
+
+function weaponNumber(value) {
+
+    if (value === "" || value === undefined) {
+        return null;
+    }
+
+    return Number(value);
+}
+
+function weaponFromBody(body) {
+
+    return {
+        name: body.name.trim(),
+        category: body.category,
+        group: body.group,
+        ammo: body.ammo,
+        damage: weaponNumber(body.damage),
+        headDamage: weaponNumber(body.headDamage),
+        legDamage: weaponNumber(body.legDamage),
+        rate: weaponNumber(body.rate),
+        magazine: weaponNumber(body.magazine),
+        fireMode: body.fireMode,
+        season: Number(body.season),
+        note: body.note
+    };
+}
+
+function weaponValid(data) {
+
+    if (data.name === "") {
+        return false;
+    }
+
+    if (!weaponCategories.includes(data.category)) {
+        return false;
+    }
+
+    if (!weaponGroups.includes(data.group)) {
+        return false;
+    }
+
+    if (!Number.isInteger(data.season) || data.season < 1) {
+        return false;
+    }
+
+    const values = [
+        data.damage,
+        data.headDamage,
+        data.legDamage,
+        data.rate,
+        data.magazine
+    ];
+
+    for (let value of values) {
+
+        if (value !== null) {
+
+            if (!Number.isFinite(value) || value < 0) {
+                return false;
+            }
+
+        }
+    }
+
+    if (data.magazine !== null &&
+        !Number.isInteger(data.magazine)) {
+        return false;
+    }
+
+    return true;
+}
+
+app.get("/weapon", (req, res) => {
+
+    const category = req.query.category || "all";
+    const group = req.query.group || "all";
+
+    let data = weaponRows();
+
+    if (category !== "all") {
+
+        data = data.filter(row =>
+            row.item.category === category
+        );
+
+    }
+
+    if (group !== "all") {
+
+        data = data.filter(row =>
+            row.item.group === group
+        );
+
+    }
+
+    res.render("weapon", {
+        data: data,
+        categories: weaponCategories,
+        categoryNames: weaponCategoryNames,
+        groups: weaponGroups,
+        category: category,
+        group: group
+    });
+
+});
+
+app.get("/weapon/create", (req, res) => {
+
+    res.redirect("/public/weapon_new.html");
+
+});
+
+app.post("/weapon", (req, res) => {
+
+    const data = weaponFromBody(req.body);
+
+    if (!weaponValid(data)) {
+        return res.status(400).send("入力内容が正しくありません．");
+    }
+
+    data.id = nextWeaponId;
+    nextWeaponId++;
+
+    weapons.push(data);
+
+    res.redirect("/weapon");
+
+});
+
+app.get("/weapon/:number", (req, res) => {
+
+    const number = Number(req.params.number);
+
+    if (!Number.isInteger(number) || !weapons[number]) {
+        return res.status(404).send("武器が存在しません．");
+    }
+
+    const category = req.query.category || "all";
+    const group = req.query.group || "all";
+
+    res.render("weapon_detail", {
+        number: number,
+        data: weapons[number],
+        categoryNames: weaponCategoryNames,
+        category: category,
+        group: group
+    });
+
+});
+
+app.get("/weapon/edit/:number", (req, res) => {
+
+    const number = Number(req.params.number);
+
+    if (!Number.isInteger(number) || !weapons[number]) {
+        return res.status(404).send("武器が存在しません．");
+    }
+
+    res.render("weapon_edit", {
+        number: number,
+        data: weapons[number],
+        categories: weaponCategories,
+        categoryNames: weaponCategoryNames,
+        groups: weaponGroups
+    });
+
+});
+
+app.post("/weapon/update/:number", (req, res) => {
+
+    const number = Number(req.params.number);
+
+    if (!Number.isInteger(number) || !weapons[number]) {
+        return res.status(404).send("武器が存在しません．");
+    }
+
+    const data = weaponFromBody(req.body);
+
+    if (!weaponValid(data)) {
+        return res.status(400).send("入力内容が正しくありません．");
+    }
+
+    data.id = weapons[number].id;
+
+    weapons[number] = data;
+
+    res.redirect("/weapon");
+
+});
+
+app.get("/weapon/delete/:number", (req, res) => {
+
+    const number = Number(req.params.number);
+
+    if (!Number.isInteger(number) || !weapons[number]) {
+        return res.status(404).send("武器が存在しません．");
+    }
+
+    weapons.splice(number, 1);
+
+    res.redirect("/weapon");
+
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
 
 
