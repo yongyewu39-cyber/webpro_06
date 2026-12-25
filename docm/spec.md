@@ -12,6 +12,18 @@
 詳細表示，編集，削除の対象を指定するために使用する．
 検索や絞り込みを行った場合も，元の配列の添字を使用する．
 
+### トップページ
+
+トップページから3つのシステムを選択できる．
+各システムの一覧画面からトップページに戻ることができる．
+
+### HTTPメソッドとリソース名一覧
+
+| HTTPメソッド | リソース名 | 機能 |
+|---|---|---|
+| GET | / | トップページへのリダイレクト |
+| GET | /public/top.html | トップページの表示 |
+
 ## 1. 新習志野駅の時刻表管理システム
 
 ### 1.1 概要
@@ -128,6 +140,10 @@ flowchart LR
     H["上下線・時間帯・ダイヤ切り替え<br/>/timetable?direction={direction}<br/>&hour={hour}&day={day}"]
     I["列車検索処理・各方面の直近3本の検索結果<br/>/timetable/search"]
     J["停車駅更新処理<br/>post /timetable/stops/update/:number"]
+    T["トップページ<br/>/"]
+
+    T --> A
+    A --> T
 
     A --> B
     B --> A
@@ -282,6 +298,18 @@ flowchart LR
 | display: flex | 要素を横に並べる | 上りと下りの時刻表を横並びにするため |
 | buttonのname・value | ボタンに対応する値を送信する | 停車駅の編集処理を切り替えるため |
 
+### 1.7 データの出典と注意点
+
+時刻表データおよび停車駅データに関する参考資料を以下に示す．
+
+- JR東日本「時刻表 新習志野駅」
+  https://timetables.jreast.co.jp/timetable/list0874.html
+
+- JR東日本「路線図」
+  https://www.jreast.co.jp/map/index.html
+
+本システムでは，時刻表データをJavaScriptの配列に格納している．
+実際のダイヤ改正や運行状況には自動で対応しないため，最新の時刻表についてはJR東日本の公式サイトを確認する必要がある．
 
 ## 2. Minecraftのレシピ参照システム
 
@@ -383,6 +411,10 @@ flowchart LR
     F["新規登録処理<br/>post /recipe"]
     G["削除処理<br/>/recipe/delete/:number"]
     H["アイテム検索・分類ごとの検索結果表示<br/>/recipe/search?keyword={keyword}"]
+    T["トップページ<br/>/"]
+
+    T --> A
+    A --> T
 
     A --> B
     B --> A
@@ -489,6 +521,24 @@ flowchart LR
 | encodeURIComponent() | 文字列をURLで使用できる形式に変換する | 検索キーワードをURLに含めるため |
 | select・option | 選択肢を表示する | アイテムの分類を選択するため |
 | 二次元配列 | 配列の中に配列を格納する | 3×3のクラフトレシピを管理するため |
+
+### 2.7 データの出典と注意点
+
+クラフトレシピに関する参考資料を以下に示す．
+
+- Minecraft公式サイト「クラフトする方法」
+  https://www.minecraft.net/ja-jp/article/how-craft
+
+- Minecraft Wiki「クラフト」
+  https://ja.minecraft.wiki/w/クラフト
+
+- 攻略大百科「Minecraft データツール レシピ」
+  https://app.gamepedia.jp/minecraft/recipes/
+
+本システムでは，基本的なアイテムを中心にクラフトレシピを登録している．
+ゲーム内の画像は使用せず，素材名を文字で表示している．
+
+ゲームのバージョンによってクラフトレシピが異なる場合があり，バージョンの変更には自動で対応しない．
 
 ## 3. Apex Legendsの武器参照システム
 
@@ -607,6 +657,10 @@ flowchart LR
     F["新規登録処理<br/>post /weapon"]
     G["削除処理<br/>/weapon/delete/:number"]
     H["武器種別・武器の区分の切り替え<br/>/weapon?category={category}<br/>&group={group}"]
+    T["トップページ<br/>/"]
+
+    T --> A
+    A --> T
 
     A --> B
     B --> A

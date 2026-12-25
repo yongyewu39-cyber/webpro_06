@@ -163,6 +163,13 @@ app.get("/janken", (req, res) => {
 
 //新習志野時刻表システム
 
+// トップページ
+app.get("/", (req, res) => {
+
+    res.redirect("/public/top.html");
+
+});
+
 const timetable = [
  {id: 1, time: "04:57", destination: "東京", type: "各駅停車", direction: "up", day: "weekday"},
 
